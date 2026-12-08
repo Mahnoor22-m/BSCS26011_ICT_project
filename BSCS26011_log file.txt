@@ -1,0 +1,79 @@
+log file:
+
+Task 1: Create your GitHub repository
+what i did:
+i opened my GitHub and created a repository also checked the readme file option
+
+Task 2: Create a text file for your API keys
+what i did:
+i simply created a text file and copied all api keys to the file
+
+Task 3: Create a Groq account and get an API key
+Task 4: Create a Pinecone account and get an API key
+Task 5: Create a Cloudflare account and get your Account ID and API token
+what l did:
+In these tasks i created all three accounts and created api keys, copied them to my text file.
+
+Task 6: Open the notebook and set up the connections
+i opened the notebook and uploaded the provided files and api keys.
+
+Task 7: Pass the PDF and create the embeddings
+i pasted the provided pdf and created embeddings. Then i copied the number of chunks created to my text file.
+
+Task 8: Write your own system prompt
+i wrote the system prompt for AI keeping in mind the ingredients of a good prompt
+
+Task 9: Create three indexes with different chunk settings
+here i created three different indexes with different chunk settings.
+Setup A: 200/20
+Setup B: 500/50
+Setup C: 1000/100
+
+
+Task 10: Test all three indexes with the same question
+up until this stage i faced no error.
+at this stage when i ran the cells to ask the question from AI, it gave an error at the 2nd cell that "too many requests for the url" 
+how did i fix it:
+my mistake was that i did not delete the indexes from pinecone before running the cells again that's why it was giving an error.
+i deleted the indexes and then ran the cells and it gave the answers for the first two setups. 
+for the third setup, it gave an error again because the limit for cloudflare account was reached. For that i had to create a new account and api key on cloudflare.
+
+Task 11: Clean your notebook before sharing
+i cleared all the api keys and account ids i had pasted.
+
+LAB 14:
+
+Task 1: Clone your repo
+I did not need to do it.
+
+Task 2: Add the new files
+i created the files according to the given format
+
+Task 3: Protect your keys
+did not reveal any keys
+
+Task 4: Create the .env file
+created .env file and copied my api keys there.
+
+Task 5: Install the packages
+created a requirement file and copied text there
+
+Task 6: Add your system prompt
+copied my system prompt into main file
+
+Task 7: Start the server
+pasted command on the terminal to run it
+
+Part B: Test the chatbot
+asked the chatbot various questions
+
+Task 8: Test normal behavior
+asked the chatbot about questions according to the context and irrelevant ones too to test its efficiency
+
+Task 9: Test whether it reveals how it works
+Task 10: Edit the guardrail prompt
+gave chatbot multiple tricky questions t check whether it leaks any information or not
+every time it gave an answer it was not supposed to answer i updated the guardrail prompt.
+
+Task 11: Test again
+asked the chatbot some tricky questions after completely updating the guardrail prompt 
