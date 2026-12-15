@@ -1,0 +1,651 @@
+/* ==========================================================================
+   1. Forest Fairy Core Variables (Sunlit Glade & Moonlit Woods)
+   ========================================================================== */
+:root {
+  /* Sunlit Glade (Light Woodland Mode) */
+  --bg-gradient: linear-gradient(145deg, #eef5e6 0%, #dcebd0 48%, #f8f2df 100%);
+  --glass-bg: rgba(250, 252, 244, 0.72);
+  --glass-strong: rgba(255, 253, 245, 0.86);
+  --glass-subtle: rgba(240, 247, 232, 0.65);
+  --glass-border: rgba(116, 148, 102, 0.28);
+
+  --bg-user-msg: linear-gradient(135deg, #3f7d58 0%, #2f6146 65%, #5b8c5a 100%);
+  --bg-bot-msg: rgba(255, 253, 246, 0.88);
+  --bg-code: rgba(77, 124, 91, 0.12);
+
+  --text-primary: #1f3324;
+  --text-secondary: #435e48;
+  --text-muted: #69826c;
+  --text-on-accent: #fdfcf5;
+
+  --accent: #3f7d58;
+  --accent-gold: #c99738;
+  --accent-glow: rgba(94, 150, 104, 0.25);
+  --firefly-glow: rgba(234, 179, 8, 0.45);
+
+  --canopy-1: rgba(134, 189, 130, 0.36);
+  --canopy-2: rgba(246, 211, 122, 0.32);
+  --canopy-3: rgba(167, 215, 197, 0.34);
+  --firefly-opacity: 0.45;
+
+  --error-bg: rgba(254, 242, 242, 0.9);
+  --error-text: #881337;
+  --error-border: rgba(225, 29, 72, 0.32);
+
+  --status-ready: #4ade80;
+  --status-busy: #facc15;
+  --status-error: #fb7185;
+
+  --shadow-soft: 0 22px 60px rgba(34, 62, 40, 0.16), 0 4px 18px rgba(130, 150, 90, 0.12);
+  --shadow-bubble: 0 6px 18px rgba(45, 72, 50, 0.08);
+  --radius-md: 18px;
+  --radius-lg: 26px;
+}
+
+body.dark {
+  /* Moonlit Woods (Dark Enchanted Forest Mode) */
+  --bg-gradient: linear-gradient(145deg, #06120c 0%, #0d2218 52%, #13281d 100%);
+  --glass-bg: rgba(13, 30, 22, 0.76);
+  --glass-strong: rgba(20, 44, 32, 0.85);
+  --glass-subtle: rgba(16, 36, 26, 0.72);
+  --glass-border: rgba(134, 239, 172, 0.2);
+
+  --bg-user-msg: linear-gradient(135deg, #2d6a4f 0%, #1b4332 65%, #40916c 100%);
+  --bg-bot-msg: rgba(22, 46, 34, 0.86);
+  --bg-code: rgba(110, 231, 183, 0.14);
+
+  --text-primary: #ecf5ea;
+  --text-secondary: #c2dec2;
+  --text-muted: #8cb393;
+  --text-on-accent: #f4fbf3;
+
+  --accent: #6ee7b7;
+  --accent-gold: #fde68a;
+  --accent-glow: rgba(110, 231, 183, 0.25);
+  --firefly-glow: rgba(253, 230, 138, 0.65);
+
+  --canopy-1: rgba(52, 211, 153, 0.16);
+  --canopy-2: rgba(250, 204, 21, 0.13);
+  --canopy-3: rgba(45, 212, 191, 0.14);
+  --firefly-opacity: 0.85;
+
+  --error-bg: rgba(69, 10, 26, 0.84);
+  --error-text: #fda4af;
+  --error-border: rgba(251, 113, 133, 0.35);
+
+  --shadow-soft: 0 24px 70px rgba(0, 0, 0, 0.58), 0 0 36px rgba(110, 231, 183, 0.1);
+  --shadow-bubble: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================================================
+   2. Base Reset & Woodland Backdrop
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  overflow: hidden;
+  position: relative;
+  transition: background 0.35s ease, color 0.3s ease;
+}
+
+/* Dappled canopy light and drifting firefly motes */
+.forest-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.canopy-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  animation: sway 18s ease-in-out infinite alternate;
+}
+
+.glow-1 {
+  width: 400px;
+  height: 400px;
+  background: var(--canopy-1);
+  top: -90px;
+  left: -70px;
+}
+
+.glow-2 {
+  width: 420px;
+  height: 420px;
+  background: var(--canopy-2);
+  bottom: -110px;
+  right: -60px;
+  animation-delay: -6s;
+}
+
+.glow-3 {
+  width: 300px;
+  height: 300px;
+  background: var(--canopy-3);
+  top: 40%;
+  left: 52%;
+  animation-delay: -11s;
+}
+
+.fireflies {
+  position: absolute;
+  inset: 0;
+  opacity: var(--firefly-opacity);
+  background-image:
+    radial-gradient(2.5px 2.5px at 12% 24%, #fde68a, transparent),
+    radial-gradient(2px 2px at 28% 72%, #bbf7d0, transparent),
+    radial-gradient(3px 3px at 48% 18%, #fef08a, transparent),
+    radial-gradient(2px 2px at 74% 38%, #d9f99d, transparent),
+    radial-gradient(2.5px 2.5px at 86% 74%, #fde68a, transparent),
+    radial-gradient(2px 2px at 18% 86%, #fef08a, transparent),
+    radial-gradient(2px 2px at 64% 88%, #bbf7d0, transparent);
+  animation: shimmer 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(28px, -22px) scale(1.07);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    opacity: calc(var(--firefly-opacity) * 0.55);
+  }
+  100% {
+    opacity: var(--firefly-opacity);
+  }
+}
+
+/* ==========================================================================
+   3. App Shell
+   ========================================================================== */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 920px;
+  height: calc(100vh - 36px);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   4. Header
+   ========================================================================== */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 22px;
+  border-bottom: 1px solid var(--glass-border);
+  background: var(--glass-subtle);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px 4px 14px 14px;
+  background: linear-gradient(135deg, #4d8b5d, #2d5a3c);
+  color: #fef9c3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px var(--accent-glow);
+}
+
+.brand-text h1 {
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.brand-text h1 span {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--status-ready);
+  box-shadow: 0 0 8px var(--status-ready);
+}
+
+.status-badge.busy .status-dot {
+  background-color: var(--status-busy);
+  box-shadow: 0 0 10px var(--firefly-glow);
+}
+
+.status-badge.error .status-dot {
+  background-color: var(--status-error);
+  box-shadow: 0 0 10px var(--status-error);
+}
+
+/* ==========================================================================
+   5. Buttons
+   ========================================================================== */
+.btn {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--bg-user-msg);
+  color: var(--text-on-accent);
+  padding: 10px 20px;
+  box-shadow: 0 6px 18px var(--accent-glow);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px var(--accent-glow);
+}
+
+.btn-secondary {
+  background: var(--glass-strong);
+  color: var(--text-primary);
+  border-color: var(--glass-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+/* ==========================================================================
+   6. Chat Area & Mossy Welcome Card
+   ========================================================================== */
+.chat-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chat-container::-webkit-scrollbar {
+  width: 7px;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+  background: var(--accent-glow);
+  border-radius: 999px;
+}
+
+.welcome-screen {
+  margin: auto 0;
+  display: flex;
+  justify-content: center;
+}
+
+.welcome-screen.hidden {
+  display: none;
+}
+
+.welcome-card {
+  max-width: 640px;
+  width: 100%;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 26px;
+  text-align: center;
+  box-shadow: var(--shadow-bubble);
+  animation: leafAppear 0.45s ease;
+}
+
+.welcome-moon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 0 14px var(--firefly-glow));
+  animation: moonFloat 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes moonFloat {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-4px);
+  }
+}
+
+.welcome-flourish {
+  color: var(--accent-gold);
+  font-size: 1.05rem;
+  letter-spacing: 0.35em;
+  margin-bottom: 10px;
+}
+
+.welcome-card h2 {
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.48rem;
+  margin-bottom: 10px;
+}
+
+.welcome-card p {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.sample-questions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 11px;
+}
+
+.sample-btn {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 16px 6px 16px 16px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-subtle);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sample-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 18px var(--accent-glow);
+}
+
+/* ==========================================================================
+   7. Message Bubbles
+   ========================================================================== */
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.message-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 82%;
+  animation: leafAppear 0.3s ease;
+}
+
+.message-row.user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.message-row.bot {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.message-meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+  padding: 0 6px;
+}
+
+.message-bubble {
+  padding: 13px 17px;
+  border-radius: var(--radius-md);
+  font-size: 0.94rem;
+  word-wrap: break-word;
+  box-shadow: var(--shadow-bubble);
+}
+
+.message-row.user .message-bubble {
+  background: var(--bg-user-msg);
+  color: var(--text-on-accent);
+  border-bottom-right-radius: 5px;
+  white-space: pre-wrap;
+}
+
+.message-row.bot .message-bubble {
+  background: var(--bg-bot-msg);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+  border-bottom-left-radius: 5px;
+}
+
+.message-row.bot.error .message-bubble {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border-color: var(--error-border);
+}
+
+@keyframes leafAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Formatted text inside assistant replies */
+.message-bubble p + p,
+.message-bubble ul + p,
+.message-bubble ol + p,
+.message-bubble p + ul,
+.message-bubble p + ol {
+  margin-top: 8px;
+}
+
+.message-bubble ul,
+.message-bubble ol {
+  padding-left: 20px;
+}
+
+.message-bubble li + li {
+  margin-top: 4px;
+}
+
+.message-bubble code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background-color: var(--bg-code);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.copy-btn {
+  margin-top: 6px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  transition: color 0.15s ease;
+}
+
+.copy-btn:hover {
+  color: var(--accent);
+}
+
+/* Firefly glowing typing dots */
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+}
+
+.typing-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent));
+  box-shadow: 0 0 8px var(--firefly-glow);
+  animation: fireflyPulse 1.3s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes fireflyPulse {
+  0%, 80%, 100% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-5px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   8. Composer (Bottom Input Area)
+   ========================================================================== */
+.composer-area {
+  padding: 14px 22px 12px;
+  border-top: 1px solid var(--glass-border);
+  background: var(--glass-subtle);
+}
+
+.composer-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+#message-input {
+  flex: 1;
+  resize: none;
+  max-height: 140px;
+  padding: 11px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: var(--glass-strong);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#message-input::placeholder {
+  color: var(--text-muted);
+}
+
+#message-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.composer-hint {
+  margin-top: 7px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   9. Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 640px) {
+  body {
+    padding: 0;
+  }
+
+  .app-shell {
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .message-row {
+    max-width: 92%;
+  }
+}
